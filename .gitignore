@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Generated artifacts (rebuildable from data/)
+faiss_index/
+
+# Secrets / local config
+.env
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/secrets.toml
+data/*.pdf
