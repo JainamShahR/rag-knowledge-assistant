@@ -57,8 +57,16 @@ Projected per-answer latency for real RAG (≈1,200 prompt tokens with top-4 × 
 | PyPDF vs PyMuPDF on `2.pdf` | 2.29 s vs 1.31 s (1.8× faster); 112,755 vs 112,711 chars |
 | Ligature effect on similarity | cosine 0.685 (with `ﬀ` glyph) vs 0.894 (plain "ff") |
 | Min page length | `MIN_PAGE_CHARS = 20` |
-| Chunk size / overlap | 1000 / 200 characters (starting point) |
-| Number of chunks | TBD (Phase 2) |
+| Splitter | `RecursiveCharacterTextSplitter`, separators `["\n\n", "\n", " ", ""]`, `add_start_index=True` |
+| Chunk size / overlap | 1000 / 200 characters (baseline; final choice in Phase 6) |
+| Number of chunks (1000/200) | 487 (2.pdf 149, notes 312, InfoEdge 11, aptitude 15) |
+| Avg chunk (1000/200) | 812 chars ≈ 219 tokens (max 491 tokens) |
+| Characters per token | 3.6–4.1 depending on file |
+| Embedding input limit | 256 tokens (`max_seq_length`); longer text silently truncated |
+| Chunks over 256 tokens | 500/100: 0% · 1000/200: 29% (141) · 1500/300: 66% (227) |
+| Chunk counts by setting | 500/100: 931 · 1000/200: 487 · 1500/300: 345 |
+| Split time | 0.03–0.06 s for 174 pages |
+| Truncation proof | cosine(text, text + unrelated sentence) = 1.0000 for 491-token chunk vs 0.6000 for 93-token chunk |
 
 ## Vector store and retrieval
 
