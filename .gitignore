@@ -17,3 +17,6 @@ faiss_index/
 # Streamlit
 .streamlit/secrets.toml
 data/*.pdf
+
+# Private study notes (local only, never pushed)
+docs/LEARNING_LOG.md
