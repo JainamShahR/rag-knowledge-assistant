@@ -33,5 +33,12 @@ TOP_K = 4  # how many chunks we pass to the LLM
 
 # ---------- LLM (Phase 4) ----------
 OLLAMA_BASE_URL = "http://localhost:11434"
-LLM_MODEL = "llama3.2:3b"   # chosen in Phase 0 benchmark (see docs/NUMBERS.md)
+LLM_MODEL = "llama3.2:3b"   # chosen in Phase 4: more faithful than 1b, 1.5x slower (docs/NUMBERS.md)
 LLM_TEMPERATURE = 0.1       # low = more deterministic, less "creative"
+LLM_NUM_CTX = 4096          # context window in tokens; prompt must fit or Ollama truncates it
+LLM_MAX_TOKENS = 300        # cap on answer length (bounds latency on CPU)
+LLM_KEEP_ALIVE = "30m"      # keep the model loaded in RAM between questions
+
+# Exact sentence the LLM must use when the context has no answer
+# (also used by the evaluation to detect "not found" answers).
+NOT_FOUND_MESSAGE = "I couldn't find this in the documents."

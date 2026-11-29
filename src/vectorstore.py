@@ -9,18 +9,12 @@ Embeddings + FAISS: build, save, load, search (Phase 3).
 
 import json
 
-import faiss
 from langchain_community.vectorstores import FAISS
 from langchain_community.vectorstores.utils import DistanceStrategy
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
 
 from src.config import CHUNK_OVERLAP, CHUNK_SIZE, EMBEDDING_MODEL, INDEX_DIR, TOP_K
-
-# torch (embeddings) and faiss each bundle their own OpenMP thread library; using
-# both multithreaded in one process can deadlock on macOS. Our index is small,
-# so single-threaded FAISS search loses nothing.
-faiss.omp_set_num_threads(1)
 
 INFO_FILE = "info.json"  # small file saved next to the index describing how it was built
 

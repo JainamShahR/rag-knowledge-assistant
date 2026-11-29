@@ -22,7 +22,23 @@ Every concrete value in the project, kept up to date phase by phase.
 | LLM (fallback) | `llama3.2:1b`: 1.2 B parameters, Q8_0 8-bit quantization, 1.3 GB on disk |
 | Context window (model max) | 131,072 tokens |
 | Temperature | 0.1 |
-| Final choice | TBD (Phase 4, after comparing answer quality and latency on real questions) |
+| **Final choice** | **`llama3.2:3b`**: 4/5 correct on Phase 4 test vs clearly worse 1b (hallucination + repetition loop); 1.5× slower |
+| Context window used (`num_ctx`) | 4,096 tokens |
+| Max answer tokens (`num_predict`) | 300 |
+| keep_alive | 30 minutes |
+| Prompt size (top-4, 1000/200) | 540–1,374 tokens (measured) |
+
+### Phase 4 RAG test (5 questions, top-k 4, temperature 0.1)
+
+| Model | Avg latency | Range | Correct | Hallucinations | "Not found" question |
+|---|---|---|---|---|---|
+| llama3.2:3b | **66.6 s** | 31.9–110.8 s | 4/5 | 1 (Q4, after retrieval miss, fake citation) | ✔ refused |
+| llama3.2:1b | 43.4 s | 13.1–71.0 s | ~2/5 | 1 (Q5, fake citation) + 1 repetition loop | ✗ hallucinated |
+
+- Retrieval share of latency: 26–72 ms (< 0.2%); the LLM is > 99% of the time.
+- Q4 retrieval miss: correct chunk ranked 25/487 (score 0.138) due to 5 MCQs in one chunk; the isolated MCQ text scores 0.830.
+- Warm-up (cold model load): 3b 13.9 s, 1b 7.7 s.
+- `OMP_NUM_THREADS=1` (stability fix): embedding 150 chunks 15.8 s → 27.4 s.
 
 ### Phase 0 speed benchmark (CPU only, 631-token RAG-style prompt, 57–59 generated tokens, temperature 0.1)
 
