@@ -72,10 +72,20 @@ Projected per-answer latency for real RAG (≈1,200 prompt tokens with top-4 × 
 
 | Item | Value |
 |---|---|
-| FAISS index type | TBD (Phase 3) |
-| Distance metric | TBD (Phase 3) |
-| Indexing time | TBD (Phase 3) |
+| Vector store | FAISS (faiss-cpu 1.16.0) via `langchain_community.vectorstores.FAISS` |
+| FAISS index type | `IndexFlatIP`: exact (brute-force) inner-product search |
+| Distance metric | Cosine similarity (inner product on L2-normalised vectors); higher = more similar |
+| Vectors in index | 487 × 384 dims (1000/200 chunks) |
+| Index size on disk | `index.faiss` 748 KB (= 487 × 384 × 4 bytes) + `index.pkl` 499 KB (texts + metadata) = 1,218 KB |
+| Indexing time | ≈ 60 s total: load PDFs 6.6 s, split 0.02 s, load model 14–18 s, **embed + build 38–39 s** (~78 ms/chunk), save 0.01 s |
+| Index load time | < 0.01 s |
+| Retrieval latency | 14–27 ms per question (embedding + search) |
 | top-k | 4 |
+| Test query scores (top-4) | DataMind: 0.572/0.554/0.553/0.537 ✔ · bias-variance: 0.544/0.507/0.471/0.437 ✔ · attention (not in docs): 0.459/0.439/0.430/0.403 |
+| L2 vs cosine | Identical top-4 for 50/50 queries; squared L2 = 2 − 2·cos (0.5942 = 2 − 2×0.7029) |
+| Recall@4 vs exact (487 real vectors) | Flat 1.000 · IVF nlist=22 nprobe=1 0.490 · nprobe=8 0.940 · HNSW M=32 0.995 |
+| Search speed (19,480 synthetic vectors) | Flat 2.1 ms · IVF nprobe=1 0.025 ms · nprobe=8 0.14 ms · HNSW 0.033 ms (build 1.69 s) |
+| Threads | `faiss.omp_set_num_threads(1)` (avoids torch/faiss OpenMP deadlock on macOS) |
 
 ## Evaluation
 
