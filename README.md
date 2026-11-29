@@ -54,6 +54,7 @@ src/loader.py       PDF loading
 src/chunker.py      text splitting
 src/vectorstore.py  embeddings + FAISS build, save, load, search
 src/rag.py          prompt + retrieval + generation
+scripts/            one-off experiments (e.g. compare_loaders.py)
 eval/               test set and evaluation script
 data/               sample PDFs
 docs/               LEARNING_LOG.md, NUMBERS.md

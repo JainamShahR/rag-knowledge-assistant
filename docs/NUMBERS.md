@@ -47,7 +47,16 @@ Projected per-answer latency for real RAG (≈1,200 prompt tokens with top-4 × 
 
 | Item | Value |
 |---|---|
-| PDFs / pages | TBD (Phase 1) |
+| PDFs | 4: ICLR 2026 paper `2.pdf`, ML course notes `CS5590SummaryNotes2025 (1).pdf`, `InfoEdge_Data_Scientist_2025.pdf` (MCQs), `aptitude_questions_and_options.pdf` (MCQs) |
+| Raw pages → loaded pages | 199 → 174 (25 blank pages under 20 chars skipped) |
+| Pages per file (loaded) | 30 / 132 / 6 / 6 |
+| Total text | ≈ 343,700 characters, ≈ 64,300 words |
+| Avg chars per raw page | 1,727 (max 5,264) |
+| PDF loader | `PyPDFLoader` (pypdf 7.2.0) + Unicode NFKC normalization |
+| Load time (all 4 PDFs) | ~6.0–6.4 s |
+| PyPDF vs PyMuPDF on `2.pdf` | 2.29 s vs 1.31 s (1.8× faster); 112,755 vs 112,711 chars |
+| Ligature effect on similarity | cosine 0.685 (with `ﬀ` glyph) vs 0.894 (plain "ff") |
+| Min page length | `MIN_PAGE_CHARS = 20` |
 | Chunk size / overlap | 1000 / 200 characters (starting point) |
 | Number of chunks | TBD (Phase 2) |
 

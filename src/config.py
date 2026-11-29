@@ -14,6 +14,11 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"            # input PDFs
 INDEX_DIR = ROOT_DIR / "faiss_index"    # saved FAISS index (created in Phase 3)
 
+# ---------- Loading (Phase 1) ----------
+# Pages with fewer characters than this are skipped: blank pages that only
+# carry a printed page number ("16"), or scanned pages with no text layer.
+MIN_PAGE_CHARS = 20
+
 # ---------- Chunking (Phase 2) ----------
 # Measured in characters, not tokens. ~1000 chars is roughly 200-250 tokens.
 CHUNK_SIZE = 1000
