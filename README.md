@@ -28,7 +28,7 @@ flowchart LR
     subgraph IDX["Indexing phase (offline)"]
         direction LR
         A[PDF files] -->|PyPDFLoader| B[Pages<br/>+ metadata: file, page]
-        B -->|RecursiveCharacterTextSplitter<br/>1000 chars, 200 overlap| C[Chunks]
+        B -->|RecursiveCharacterTextSplitter<br/>500 chars, 100 overlap| C[Chunks]
         C -->|all-MiniLM-L6-v2| D[384-dim vectors]
         D --> E[(FAISS index<br/>saved to disk)]
     end
@@ -96,4 +96,13 @@ UI tests (headless, Streamlit AppTest): `python -m tests.test_app`.
 
 ## Results
 
-_Added in Phase 6._
+Evaluated on 18 questions over 4 PDFs (174 pages): 15 answerable + 3 unanswerable,
+top-k 4, llama3.2:3b on a laptop CPU. Details: `eval/results.md`, `docs/NUMBERS.md`.
+
+| chunk size | hit@1 | hit@4 | correct (manual) | unanswerable refused | false refusals | avg latency |
+|---|---|---|---|---|---|---|
+| 1000/200 | 53% | 80% | 11/15 | 3/3 | 0 | 55.5 s |
+| **500/100 (default)** | **60%** | 80% | **12/15** | **3/3** | **0** | **39.8 s** |
+
+Run it: `python -m eval.evaluate --chunk-sizes 1000 500` (≈65 min on CPU) or add
+`--retrieval-only` for retrieval metrics in ≈3 min.

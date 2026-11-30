@@ -1,0 +1,84 @@
+id,question,answerable,hit@1,hit@4,top_score,answer,refused,latency_s,prompt_tokens,answer_tokens,grade
+1,What three challenges does DataMind tackle when building open-source data-analytic agents?,yes,True,True,0.836,"According to [file: 2.pdf, page: 1], DATAMIND tackles three key challenges in building open-source data-analytic agents:
+
+1. Insufficient data resources
+2. Improper training strategy
+3. Unstable code-based multi-turn rollout.
+
+[file: 2.pdf, page: 1]",False,36.1,638,67,CORRECT
+2,What average benchmark scores do DataMind-14B and DataMind-7B achieve?,yes,False,True,0.656,"According to the text, the average benchmark scores achieved by the models are:
+
+* DATAMIND-7B: 68.10%
+* DATAMIND-14B: 71.16%
+
+[file: 2.pdf, page: 7]",False,32.5,710,53,CORRECT
+3,What is the name of the trajectory dataset curated with DataMind?,yes,False,True,0.661,"DATAMIND-12K.
+
+[file: 2.pdf, page: 1]",False,36.6,656,19,CORRECT
+4,What learning rate is used for SFT and for RL training in DataMind?,yes,False,False,0.606,"The learning rate for SFT (Stabilizer for Trustworthiness) loss is not explicitly stated in the provided context. However, it is mentioned that the weight of the SFT loss in Eqn.7 influences the RL training on the 7B model.
+
+For RL training, the context does not provide information on the specific learning rate used.",False,35.9,607,72,INCORRECT
+5,What is the maximum number of interaction rounds T in the DataMind experiments?,yes,True,True,0.558,"The maximum number of interaction rounds T is set to 10.
+
+[file: 2.pdf, page: 21]",False,30.8,688,25,INCORRECT
+6,Which frameworks does DataMind use for SFT training and for RL training?,yes,False,False,0.699,"According to the context, DATAMIND uses a dynamically adjustable training objective that includes both SFT (Safe Trajectory Fitting) and RL (Reinforcement Learning) losses.
+
+[file: 2.pdf, page: 3]",False,23.8,665,48,INCORRECT
+7,Which data sources are used for file collection and query synthesis in DataMind?,yes,False,False,0.646,"According to the context, the data sources used for file collection and query synthesis in DataMind are DATAMIND-12K and DATAMIND-14B.
+
+[file: 2.pdf, page: 1]
+
+[file: 2.pdf, page: 25]
+
+Note that DATAMIND-7B is also mentioned as a model that performs well on open-source benchmarks, but it is not explicitly mentioned as a data source for file collection and query synthesis.",False,38.8,651,95,INCORRECT
+8,What is the bias-variance trade-off according to the course notes?,yes,True,True,0.522,"According to the course notes, the bias-variance trade-off is a trade-off between model error and estimation error, where lowering one term elevates the other. Typically, in the ML context, a larger model (less restrictive) results in lower bias and higher variance, and vice-versa.
+
+[file: CS5590SummaryNotes2025 (1).pdf, page: 142]
+[file: CS5590SummaryNotes2025 (1).pdf, page: 144]
+[file: CS5590SummaryNotes2025 (1).pdf, page: 41]",False,51.7,756,117,CORRECT
+9,How is a kernel defined in the course notes?,yes,False,True,0.521,"A kernel is defined as any function,  : X  X 7! R, such that there exists a Hilbert (Euclidean) space, say H  , and a feature map,   : X 7! H  , such that  ( x; z ) = h   ( x ) ;   ( z ) i H  , where h ; i H  is the inner-product defining the space H  . [file: CS5590SummaryNotes2025 (1).pdf, page: 99]",False,60.4,830,129,CORRECT
+10,What is the difference between parametric and non-parametric models in the course notes?,yes,True,True,0.563,"According to the course notes, the main difference between parametric and non-parametric models is that parametric models are based on explicit parameter estimation, whereas non-parametric models are based on memorizing the training set during training.
+
+[file: CS5590SummaryNotes2025 (1).pdf, page: 119]
+
+Additionally, non-parametric models are often characterized by their form being dependent on the training set, whereas parametric models have a fixed form.
+
+[file: CS5590SummaryNotes2025 (1).pdf, page: 97]
+
+Theorem 19.3 in Shalev-Shwartz and Ben-David [2014] provides a formal justification for why non-parametric models, such as the k-NN classifier, generalize well.
+
+[file: CS5590SummaryNotes2025 (1).pdf, page: 120]",False,56.5,688,174,CORRECT
+11,"According to the boosting lecture, which ways of controlling generalization error were covered in the course?",yes,True,True,0.709,"According to the course, the ways of controlling generalization error covered are:
+
+1. Modelling assumptions (inductive bias)
+2. Regularization and its avatars
+
+[file: CS5590SummaryNotes2025 (1).pdf, page: 147]",False,42.0,700,54,CORRECT
+12,"In the InfoEdge test, what answer options are given for the question about a non-zero vector that is changed only by a scalar factor under a linear transformation?",yes,True,True,0.506,"According to the InfoEdge Data Scientist 2025 document, the correct answer options for the question about a non-zero vector that is changed only by a scalar factor under a linear transformation are:
+
+a) Eigenvector
+b) Scalar vector
+c) Unit vector
+d) Orthogonal vector
+
+Source: [file: InfoEdge_Data_Scientist_2025.pdf, page: 1]",False,42.9,702,82,CORRECT
+13,"In the InfoEdge dice goodness-of-fit question, how many times is the dice rolled and what counts are observed?",yes,True,True,0.541,"The dice is rolled 300 times, and the observed counts are:
+- Ones: 54
+- Twos: 46
+- Threes: 54
+- Fours: 46
+- Fives: 50
+- Sixes: 36",False,51.7,838,55,CORRECT
+14,"In the work and wages question, how many days do A and B each take alone, and what is the total payment?",yes,True,True,0.662,"According to the context, A alone can complete the work in 6 days and B alone can complete it in 8 days. 
+
+A takes 6 days and B takes 8 days to complete the work alone.
+
+The total payment for the work is ■3,200.
+
+I couldn't find this in the documents.",False,22.3,636,66,CORRECT
+15,"In the four missiles question, what is the side of the square and how fast do the missiles fly?",yes,True,True,0.621,"The side of the square is 2 m. The missiles fly at 1 m/s.
+
+[file: aptitude_questions_and_options.pdf, page: 2]",False,32.4,721,34,CORRECT
+16,How does the attention mechanism work in transformers?,no,,,,I couldn't find this in the documents.,True,32.3,651,53,CORRECT
+17,What was InfoEdge's revenue in 2025?,no,,,,I couldn't find this in the documents.,True,22.9,670,10,CORRECT
+18,What is the capital of Australia?,no,,,,I couldn't find this in the documents.,True,66.5,812,240,CORRECT

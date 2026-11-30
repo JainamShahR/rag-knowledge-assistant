@@ -1,0 +1,19 @@
+id,question,expected_answer,expected_source,expected_pages,answerable
+1,What three challenges does DataMind tackle when building open-source data-analytic agents?,"Insufficient data resources, improper training strategy, and unstable code-based multi-turn rollout.",2.pdf,1;2,yes
+2,What average benchmark scores do DataMind-14B and DataMind-7B achieve?,"DataMind-14B averages 71.16% (state of the art, beating DeepSeek-V3.1 and GPT-5); DataMind-7B scores 68.10%, best among open-source models.",2.pdf,1;2,yes
+3,What is the name of the trajectory dataset curated with DataMind?,"DATAMIND-12K, a high-quality trajectory set spanning diverse domains, task categories and data file formats.",2.pdf,1;2,yes
+4,What learning rate is used for SFT and for RL training in DataMind?,"SFT uses a learning rate of 1e-5 (warmup ratio 0.1, cosine decay); RL uses 1e-6.",2.pdf,7,yes
+5,What is the maximum number of interaction rounds T in the DataMind experiments?,The maximum number of interaction rounds T is 10.,2.pdf,7,yes
+6,Which frameworks does DataMind use for SFT training and for RL training?,LlamaFactory for SFT training and verl for RL training.,2.pdf,7,yes
+7,Which data sources are used for file collection and query synthesis in DataMind?,"Kaggle, BIRD and OmniSQL.",2.pdf,3,yes
+8,What is the bias-variance trade-off according to the course notes?,"Lowering one of bias or variance of an estimator typically raises the other; larger, less restrictive models have lower bias and higher variance, and vice versa.",CS5590SummaryNotes2025 (1).pdf,142,yes
+9,How is a kernel defined in the course notes?,"A kernel is a function k: X x X -> R for which there exists a Hilbert space H and a feature map phi: X -> H such that k(x, z) = <phi(x), phi(z)> in H for all x, z.",CS5590SummaryNotes2025 (1).pdf,99,yes
+10,What is the difference between parametric and non-parametric models in the course notes?,"In parametric models (linear, neural networks) learning is parameter estimation: the task is encoded in the parameters and inference uses only them, not the training set. Non-parametric models like k-nearest neighbour use the training samples directly at inference.",CS5590SummaryNotes2025 (1).pdf,119,yes
+11,"According to the boosting lecture, which ways of controlling generalization error were covered in the course?","Modelling assumptions (inductive bias), regularization and its avatars (kernel methods, overparametrization/deep learning), and ensembling.",CS5590SummaryNotes2025 (1).pdf,147,yes
+12,"In the InfoEdge test, what answer options are given for the question about a non-zero vector that is changed only by a scalar factor under a linear transformation?","a) Eigenvector, b) Scalar vector, c) Unit vector, d) Orthogonal vector.",InfoEdge_Data_Scientist_2025.pdf,1,yes
+13,"In the InfoEdge dice goodness-of-fit question, how many times is the dice rolled and what counts are observed?","300 rolls: 54 ones, 46 twos, 54 threes, 46 fours, 50 fives and 36 sixes.",InfoEdge_Data_Scientist_2025.pdf,1,yes
+14,"In the work and wages question, how many days do A and B each take alone, and what is the total payment?","A alone takes 6 days, B alone takes 8 days, and A and B undertake the work for 3,200 rupees (with C they finish in 3 days).",aptitude_questions_and_options.pdf,1,yes
+15,"In the four missiles question, what is the side of the square and how fast do the missiles fly?",The square has side 2 m and the missiles fly at 1 m/s.,aptitude_questions_and_options.pdf,1,yes
+16,How does the attention mechanism work in transformers?,NOT IN DOCUMENTS,,,no
+17,What was InfoEdge's revenue in 2025?,NOT IN DOCUMENTS,,,no
+18,What is the capital of Australia?,NOT IN DOCUMENTS,,,no

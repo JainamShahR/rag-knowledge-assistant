@@ -20,9 +20,9 @@ INDEX_DIR = ROOT_DIR / "faiss_index"    # saved FAISS index (created in Phase 3)
 MIN_PAGE_CHARS = 20
 
 # ---------- Chunking (Phase 2) ----------
-# Measured in characters, not tokens. ~1000 chars is roughly 200-250 tokens.
-CHUNK_SIZE = 1000
-CHUNK_OVERLAP = 200
+# Measured in characters, not tokens. ~500 chars is roughly 120 tokens (MiniLM limit: 256).
+CHUNK_SIZE = 500     # chosen in Phase 6 evaluation (vs 1000/200): same hit@4, 28% faster, no truncation
+CHUNK_OVERLAP = 100  # 20% of chunk size
 
 # ---------- Embeddings (Phase 3) ----------
 # Small, fast sentence-transformer that runs on CPU; outputs 384-dim vectors.

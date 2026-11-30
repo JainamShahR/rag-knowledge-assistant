@@ -1,0 +1,76 @@
+id,question,answerable,hit@1,hit@4,top_score,answer,refused,latency_s,prompt_tokens,answer_tokens,grade
+1,What three challenges does DataMind tackle when building open-source data-analytic agents?,yes,True,True,0.755,"According to the paper, DATAMIND tackles three key challenges in building open-source data-analytic agents:
+
+1. Insufficient data resources
+2. Improper training strategy
+3. Unstable code-based multi-turn rollout
+
+[file: 2.pdf, page: 1]",False,52.2,1140,58,CORRECT
+2,What average benchmark scores do DataMind-14B and DataMind-7B achieve?,yes,True,True,0.63,"According to the text, the average benchmark scores achieved by DataMind-14B and DataMind-7B are:
+
+* DataMind-14B: 71.16%
+* DataMind-7B: 68.10%
+
+[file: 2.pdf, page: 1]",False,40.2,1136,60,CORRECT
+3,What is the name of the trajectory dataset curated with DataMind?,yes,True,True,0.58,"The name of the trajectory dataset curated with DATAMIND is DATAMIND-12K.
+
+[file: 2.pdf, page: 1]",False,61.4,1219,31,CORRECT
+4,What learning rate is used for SFT and for RL training in DataMind?,yes,False,True,0.593,"For SFT training, the learning rate is 1e − 5. 
+For RL training, the learning rate is 1e − 6. [file: 2.pdf, page: 21]",False,82.3,1298,45,CORRECT
+5,What is the maximum number of interaction rounds T in the DataMind experiments?,yes,False,True,0.46,"The maximum number of interaction rounds T is set to 10. [file: 2.pdf, page: 5]",False,48.8,1031,26,CORRECT
+6,Which frameworks does DataMind use for SFT training and for RL training?,yes,False,False,0.601,"According to the context, DATAMIND uses a dynamically adjustable training objective that combines both SFT (Safe and Trustworthy Training) and RL (Reinforcement Learning) losses.
+
+[file: 2.pdf, page: 3]
+...a dynamically adjustable training objective including both SFT and RL losses; ...
+
+[file: 2.pdf, page: 19]
+...a dynamically adjustable training objective including both SFT and RL losses; ...",False,65.6,1169,89,INCORRECT
+7,Which data sources are used for file collection and query synthesis in DataMind?,yes,False,False,0.572,"The data sources used for file collection and query synthesis in DATAMIND include DATAMIND-12K, a high-quality trajectory set spanning diverse domains, task categories, and data file formats for data-analytic tasks.
+
+[file: 2.pdf, page: 1]",False,45.8,1134,57,INCORRECT
+8,What is the bias-variance trade-off according to the course notes?,yes,False,True,0.505,"The bias-variance trade-off is that lowering one term (bias or variance) will elevate the other, and vice-versa. Typically, in the ML context, a larger model (less restrictive) will have a lower bias and a higher variance, and vice-versa.
+
+[file: CS5590SummaryNotes2025 (1).pdf, page: 144]",False,80.2,1294,75,CORRECT
+9,How is a kernel defined in the course notes?,yes,False,False,0.523,"According to the course notes, a kernel is defined in two forms:
+
+1. Parametric form: $k(x, i) = \phi_i(x)$, where $\phi_i(x)$ is a mapping from the input space to a Hilbert space.
+2. Dual form: $P_m(x) = \sum_{i=1}^{m} \phi_i(x) \phi_i(x)$, where $\phi_i(x)$ is a mapping from the input space to a Hilbert space.
+
+Source: [file: CS5590SummaryNotes2025 (1).pdf, page: 93]",False,49.6,827,126,CORRECT
+10,What is the difference between parametric and non-parametric models in the course notes?,yes,False,True,0.512,"According to the course notes, the main difference between parametric and non-parametric models is that parametric models encode the task-relevant information in the parameters, which can then be directly employed during inference without referencing the training set. In contrast, non-parametric models require the training data to be stored explicitly and are needed for any relevant inference.
+
+[file: CS5590SummaryNotes2025 (1).pdf, page: 123]
+[file: CS5590SummaryNotes2025 (1).pdf, page: 97]",False,61.3,990,109,CORRECT
+11,"According to the boosting lecture, which ways of controlling generalization error were covered in the course?",yes,True,True,0.678,"The course covered the following ways of controlling generalization error:
+
+1. Modelling assumptions (inductive bias)
+2. Regularization and its avatars in non-parametric modelling (kernel methods)
+3. Overparametrization (deep learning)
+4. Ensembing
+
+These methods were discussed as part of the course's liberal approach to finding universal models, and a converse conservative approach to finding minimalist models that can be boosted to fit the data at hand is also mentioned. (CS5590SummaryNotes2025 (1).pdf, page: 147)",False,82.5,1137,114,CORRECT
+12,"In the InfoEdge test, what answer options are given for the question about a non-zero vector that is changed only by a scalar factor under a linear transformation?",yes,True,True,0.437,"The answer options given for the question about a non-zero vector that is changed only by a scalar factor under a linear transformation are:
+
+a) Eigenvector
+b) Scalar vector
+c) Unit vector
+d) Orthogonal vector
+
+According to [file: InfoEdge_Data_Scientist_2025.pdf, page: 1], the correct answer is a) Eigenvector.",False,65.1,1147,80,CORRECT
+13,"In the InfoEdge dice goodness-of-fit question, how many times is the dice rolled and what counts are observed?",yes,True,True,0.542,"Here are the answers to the questions:
+
+1. a) Eigenvector [file: InfoEdge_Data_Scientist_2025.pdf, page: 1]
+2. b) Chi-squared distribution [file: InfoEdge_Data_Scientist_2025.pdf, page: 1]
+3. b) 7.8 [file: InfoEdge_Data_Scientist_2025.pdf, page: 3]
+4. b) Q1 - 1.5*IQR and Q3 + 1.5*IQR [file: InfoEdge_Data_Scientist_2025.pdf, page: 4]
+5. b) Difference between Q3 and Q1 [file: InfoEdge_Data_Scientist_2025.pdf, page: 4]
+
+The question from aptitude_questions_and_options.pdf is not related to the provided context, so I will not answer it.",False,78.5,1344,185,INCORRECT
+14,"In the work and wages question, how many days do A and B each take alone, and what is the total payment?",yes,True,True,0.507,"A alone can complete a piece of work in 6 days, so A takes 6 days alone. 
+B alone can complete a piece of work in 8 days, so B takes 8 days alone. 
+The total payment for the work is ■3200.",False,42.7,1131,56,CORRECT
+15,"In the four missiles question, what is the side of the square and how fast do the missiles fly?",yes,True,True,0.479,"The side of the square is 2 m (file: aptitude_questions_and_options.pdf, page: 2).
+The missiles fly at 1 m/s (file: aptitude_questions_and_options.pdf, page: 2).",False,32.6,938,48,CORRECT
+16,How does the attention mechanism work in transformers?,no,,,,I couldn't find this in the documents.,True,45.6,1018,10,CORRECT
+17,What was InfoEdge's revenue in 2025?,no,,,,I couldn't find this in the documents.,True,45.9,1123,10,CORRECT
+18,What is the capital of Australia?,no,,,,I couldn't find this in the documents.,True,19.3,546,10,CORRECT

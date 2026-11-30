@@ -14,7 +14,7 @@ import time
 import streamlit as st
 
 from src.chunker import split_documents
-from src.config import DATA_DIR, LLM_MODEL, TOP_K
+from src.config import CHUNK_SIZE, DATA_DIR, LLM_MODEL, TOP_K
 from src.loader import load_pdf, load_pdf_bytes
 from src.rag import clean_answer, get_llm, list_ollama_models, stream_answer
 from src.vectorstore import build_index, get_embeddings, search
@@ -86,7 +86,7 @@ include_samples = st.sidebar.checkbox(
     help=", ".join(sample_names) or "No PDFs in data/")
 
 st.sidebar.subheader("Settings")
-chunk_size = st.sidebar.select_slider("Chunk size (characters)", options=[500, 1000, 1500], value=1000)
+chunk_size = st.sidebar.select_slider("Chunk size (characters)", options=[500, 1000, 1500], value=CHUNK_SIZE)
 top_k = st.sidebar.slider("Top-k chunks", min_value=1, max_value=8, value=TOP_K)
 
 try:

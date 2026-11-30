@@ -74,8 +74,8 @@ Projected per-answer latency for real RAG (≈1,200 prompt tokens with top-4 × 
 | Ligature effect on similarity | cosine 0.685 (with `ﬀ` glyph) vs 0.894 (plain "ff") |
 | Min page length | `MIN_PAGE_CHARS = 20` |
 | Splitter | `RecursiveCharacterTextSplitter`, separators `["\n\n", "\n", " ", ""]`, `add_start_index=True` |
-| Chunk size / overlap | 1000 / 200 characters (baseline; final choice in Phase 6) |
-| Number of chunks (1000/200) | 487 (2.pdf 149, notes 312, InfoEdge 11, aptitude 15) |
+| **Chunk size / overlap (final)** | **500 / 100 characters** (chosen in Phase 6; 1000/200 was the baseline) |
+| Number of chunks | **931 at 500/100** (final) · 487 at 1000/200 (2.pdf 149, notes 312, InfoEdge 11, aptitude 15) |
 | Avg chunk (1000/200) | 812 chars ≈ 219 tokens (max 491 tokens) |
 | Characters per token | 3.6–4.1 depending on file |
 | Embedding input limit | 256 tokens (`max_seq_length`); longer text silently truncated |
@@ -91,8 +91,8 @@ Projected per-answer latency for real RAG (≈1,200 prompt tokens with top-4 × 
 | Vector store | FAISS (faiss-cpu 1.16.0) via `langchain_community.vectorstores.FAISS` |
 | FAISS index type | `IndexFlatIP`: exact (brute-force) inner-product search |
 | Distance metric | Cosine similarity (inner product on L2-normalised vectors); higher = more similar |
-| Vectors in index | 487 × 384 dims (1000/200 chunks) |
-| Index size on disk | `index.faiss` 748 KB (= 487 × 384 × 4 bytes) + `index.pkl` 499 KB (texts + metadata) = 1,218 KB |
+| Vectors in index | **931 × 384 dims (500/100, final)**; 487 at 1000/200 |
+| Index size on disk | 500/100: **1,978 KB** total · 1000/200: `index.faiss` 748 KB (= 487 × 384 × 4 bytes) + `index.pkl` 499 KB = 1,218 KB |
 | Indexing time | ≈ 60 s total: load PDFs 6.6 s, split 0.02 s, load model 14–18 s, **embed + build 38–39 s** (~78 ms/chunk), save 0.01 s |
 | Index load time | < 0.01 s |
 | Retrieval latency | 14–27 ms per question (embedding + search) |
@@ -103,9 +103,6 @@ Projected per-answer latency for real RAG (≈1,200 prompt tokens with top-4 × 
 | Search speed (19,480 synthetic vectors) | Flat 2.1 ms · IVF nprobe=1 0.025 ms · nprobe=8 0.14 ms · HNSW 0.033 ms (build 1.69 s) |
 | Threads | `faiss.omp_set_num_threads(1)` (avoids torch/faiss OpenMP deadlock on macOS) |
 
-## Evaluation
-
-TBD (Phase 6)
 
 ## Streamlit app (Phase 5)
 
@@ -121,3 +118,21 @@ TBD (Phase 6)
 | UI tests (AppTest) | 4/4 pass: Ollama down, no index, text-less PDF, normal question + session isolation |
 | Refusal guardrail | `clean_answer()` keeps only "I couldn't find this in the documents." when an answer starts with it |
 | Extra pin | `pyarrow==25.0.1` (26.x needs NumPy 2; torch 2.2.2 needs NumPy 1.x) |
+
+## Evaluation (Phase 6)
+
+Test set: `eval/test_set.csv`: **18 questions** (15 answerable: 7 paper, 4 course notes,
+2 InfoEdge, 2 aptitude; 3 unanswerable). top-k = 4, llama3.2:3b, temperature 0.1.
+Judge: llama3.2:3b at temperature 0 (CORRECT / PARTIAL / INCORRECT).
+
+| setting | chunks | hit@1 | hit@4 | judge: correct | manual: correct | false refusals | unanswerable refused | avg latency | avg prompt tokens |
+|---|---|---|---|---|---|---|---|---|---|
+| 1000/200 | 487 | 53% | 80% | 12/15 | 11/15 | 0/15 | 3/3 | 55.5 s | 1,090 |
+| **500/100 (final)** | 931 | **60%** | 80% | 11/15 | **12/15** | 0/15 | **3/3** | **39.8 s** | **701** |
+
+- Accuracy when retrieval hit: 11/12 in both settings → retrieval is the bottleneck.
+- Misses in both settings: exact-name questions (LlamaFactory/verl; Kaggle/BIRD/OmniSQL).
+- Judge vs manual: 4/5 agreement on the manual sample; 2 judge errors found (1 false positive, 1 false negative).
+- Latency range: 22.3–66.5 s (500/100), 19.3–82.5 s (1000/200).
+- Full evaluation runtime: ~65 min (2 settings × 18 answers + 30 judge calls). Retrieval-only mode: ~3 min.
+- Saved index rebuilt at 500/100: 931 vectors, 1,978 KB, embedding 95.9 s.
