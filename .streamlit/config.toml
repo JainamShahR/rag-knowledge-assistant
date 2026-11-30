@@ -1,0 +1,11 @@
+# Streamlit settings (read automatically by `streamlit run app.py`)
+
+[server]
+# Only accept connections from this computer. The default listens on every
+# network interface, so anyone on the same Wi-Fi could open the app and its documents.
+address = "localhost"
+port = 8501
+maxUploadSize = 200        # MB per uploaded file
+
+[browser]
+gatherUsageStats = false   # don't send usage statistics to Streamlit

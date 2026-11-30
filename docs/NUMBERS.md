@@ -106,3 +106,18 @@ Projected per-answer latency for real RAG (≈1,200 prompt tokens with top-4 × 
 ## Evaluation
 
 TBD (Phase 6)
+
+## Streamlit app (Phase 5)
+
+| Item | Value |
+|---|---|
+| UI | Streamlit 1.67.0; chat with history, streaming answers, expandable sources (file, page, similarity, passage), timing line |
+| Caching / isolation | Embedding model in `st.cache_resource` (shared, no user data); each user's FAISS index in `st.session_state` (private per session) |
+| Build index via UI | 4 sample PDFs → 174 pages → 487 chunks in **102 s** (single-thread embedding) |
+| Fresh-question latency via UI (3b) | regularization: 77.5 s total, first token 58.4 s · chi-squared: 178.1 s, first token 84.1 s |
+| Time to first token (fresh) | ≈ 45–84 s (prompt reading dominates) |
+| Prompt-cache hit (identical question) | first token 0.3–2.2 s; total 12.6 s vs 64.8 s uncached |
+| Retrieval inside UI | 66–623 ms (first query includes warm-up) |
+| UI tests (AppTest) | 4/4 pass: Ollama down, no index, text-less PDF, normal question + session isolation |
+| Refusal guardrail | `clean_answer()` keeps only "I couldn't find this in the documents." when an answer starts with it |
+| Extra pin | `pyarrow==25.0.1` (26.x needs NumPy 2; torch 2.2.2 needs NumPy 1.x) |

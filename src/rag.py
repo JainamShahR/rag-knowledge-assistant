@@ -7,7 +7,10 @@ Flow for one question:
   3. generate: the local Ollama LLM answers using only that context, with citations
 """
 
+import json
 import time
+import urllib.request
+from collections.abc import Iterator
 
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
@@ -31,8 +34,9 @@ SYSTEM_PROMPT = f"""You are a question-answering assistant for a set of PDF docu
 
 Rules:
 1. Answer ONLY using the information in the context below. Do not use outside knowledge.
-2. If the context does not contain the answer, reply exactly: "{NOT_FOUND_MESSAGE}"
-3. After each fact, cite its source in the form (file, page), e.g. (report.pdf, page 3).
+2. If the context does not contain the answer, reply with exactly this sentence and nothing else: "{NOT_FOUND_MESSAGE}"
+3. After each fact, cite its source using the exact file name and page number shown in the
+   [file: ..., page: ...] header of the context passage it came from.
 4. Be concise: a few sentences or a short list."""
 
 HUMAN_PROMPT = """Context:
@@ -57,6 +61,16 @@ def get_llm(model: str = LLM_MODEL, temperature: float = LLM_TEMPERATURE) -> Cha
     )
 
 
+def list_ollama_models() -> list[str]:
+    """Return the names of models installed in Ollama.
+    Raises ConnectionError if the Ollama server isn't running."""
+    try:
+        with urllib.request.urlopen(f"{OLLAMA_BASE_URL}/api/tags", timeout=3) as response:
+            return sorted(m["name"] for m in json.load(response)["models"])
+    except OSError as error:
+        raise ConnectionError(f"Ollama is not reachable at {OLLAMA_BASE_URL}") from error
+
+
 def format_context(results: list[tuple[Document, float]]) -> str:
     """Turn retrieved chunks into one text block, each labelled with file and page."""
     blocks = []
@@ -64,6 +78,15 @@ def format_context(results: list[tuple[Document, float]]) -> str:
         header = f"[file: {doc.metadata['source']}, page: {doc.metadata['page']}]"
         blocks.append(f"{header}\n{doc.page_content}")
     return "\n\n---\n\n".join(blocks)
+
+
+def clean_answer(text: str) -> str:
+    """Small models sometimes say "not found" and then keep talking (or repeat it).
+    If the answer starts with the not-found sentence, keep only that sentence."""
+    text = text.strip()
+    if text.lower().startswith(NOT_FOUND_MESSAGE.lower().rstrip(".")):
+        return NOT_FOUND_MESSAGE
+    return text
 
 
 def answer_question(question: str, store: FAISS, llm: ChatOllama, k: int = TOP_K) -> dict:
@@ -81,7 +104,7 @@ def answer_question(question: str, store: FAISS, llm: ChatOllama, k: int = TOP_K
 
     return {
         "question": question,
-        "answer": message.content.strip(),
+        "answer": clean_answer(message.content),
         "prompt_tokens": usage.get("input_tokens", 0),
         "answer_tokens": usage.get("output_tokens", 0),
         "sources": results,
@@ -89,6 +112,14 @@ def answer_question(question: str, store: FAISS, llm: ChatOllama, k: int = TOP_K
         "generation_time": generation_time,
         "total_time": retrieval_time + generation_time,
     }
+
+
+def stream_answer(question: str, results: list[tuple[Document, float]], llm: ChatOllama) -> Iterator[str]:
+    """Generate the answer token by token (used by the Streamlit UI), so the user
+    sees text appear while the model is still writing."""
+    chain = PROMPT | llm
+    for chunk in chain.stream({"context": format_context(results), "question": question}):
+        yield chunk.content
 
 
 if __name__ == "__main__":

@@ -6,6 +6,8 @@ each carrying the page text plus metadata saying where it came from.
 That metadata (file name + page number) is what makes citations possible later.
 """
 
+import logging
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -13,6 +15,10 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.documents import Document
 
 from src.config import DATA_DIR, MIN_PAGE_CHARS
+
+# Slightly malformed PDFs make pypdf log hundreds of harmless warnings
+# ("Ignoring wrong pointing object ..."). Only show real errors.
+logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 
 def load_pdf(path: Path) -> list[Document]:
@@ -41,6 +47,16 @@ def load_pdf(path: Path) -> list[Document]:
         documents.append(page)
 
     return documents
+
+
+def load_pdf_bytes(file_name: str, data: bytes) -> list[Document]:
+    """Load a PDF that arrived as bytes (e.g. a Streamlit upload).
+    PyPDFLoader needs a file path, so write it to a temporary folder under its
+    original name (which becomes the citation), load it, then delete the folder."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / file_name
+        path.write_bytes(data)
+        return load_pdf(path)  # the Documents keep the text in memory
 
 
 def load_pdfs(folder: Path = DATA_DIR) -> list[Document]:

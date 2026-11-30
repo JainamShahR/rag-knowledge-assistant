@@ -54,7 +54,8 @@ src/loader.py       PDF loading
 src/chunker.py      text splitting
 src/vectorstore.py  embeddings + FAISS build, save, load, search
 src/rag.py          prompt + retrieval + generation
-scripts/            one-off experiments (e.g. compare_loaders.py)
+scripts/            one-off experiments (compare_loaders.py, compare_indexes.py)
+tests/              headless UI tests (Streamlit AppTest)
 eval/               test set and evaluation script
 data/               sample PDFs
 docs/               LEARNING_LOG.md, NUMBERS.md
@@ -78,7 +79,20 @@ Note for Intel Macs: PyTorch stopped publishing Intel-Mac wheels after 2.2.2, so
 
 ## Run
 
-_Added in Phase 5._
+```bash
+source .venv/bin/activate
+streamlit run app.py          # opens http://localhost:8501
+```
+
+1. **Sidebar:** upload PDFs (optionally tick "include sample PDFs from data/"), choose chunk
+   size, top-k and Ollama model, then click **Build index**. Each browser session gets its own
+   private index: users never see each other's documents, and a page refresh clears it.
+2. **Main area:** ask questions in the chat. Each answer streams in token by token and shows
+   expandable **Sources** (file, page, similarity, passage) and the response time.
+
+Command-line demos for each step: `python -m src.loader`, `python -m src.chunker`,
+`python -m src.vectorstore` (builds the index), `python -m src.rag` (5 test questions).
+UI tests (headless, Streamlit AppTest): `python -m tests.test_app`.
 
 ## Results
 
