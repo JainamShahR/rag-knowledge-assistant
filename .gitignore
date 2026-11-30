@@ -20,3 +20,4 @@ data/*.pdf
 
 # Private study notes (local only, never pushed)
 docs/LEARNING_LOG.md
+docs/INTERVIEW_NOTES.md

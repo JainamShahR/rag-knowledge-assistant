@@ -6,7 +6,13 @@ Everything runs locally: no API keys, no data leaves the machine.
 
 **Stack:** Python · LangChain · FAISS · Ollama (local LLM) · Streamlit
 
-> Status: under construction, built phase by phase. See `docs/LEARNING_LOG.md`.
+## Problem
+
+Answers to everyday questions are buried in long PDFs: papers, course notes, policies,
+manuals. A general-purpose LLM doesn't know their content and may invent an answer.
+This assistant retrieves the relevant passages first and lets a local LLM answer **only**
+from them, citing file and page, or saying *"I couldn't find this in the documents."*
+For confidential data (banking, pharma, internal policies) it runs fully offline.
 
 ## How it works
 
@@ -58,7 +64,8 @@ scripts/            one-off experiments (compare_loaders.py, compare_indexes.py)
 tests/              headless UI tests (Streamlit AppTest)
 eval/               test set and evaluation script
 data/               sample PDFs
-docs/               LEARNING_LOG.md, NUMBERS.md
+docs/NUMBERS.md     every measured value (sizes, settings, timings, results)
+.streamlit/         server config (localhost only)
 ```
 
 ## Setup
@@ -75,7 +82,21 @@ uv pip install -r requirements.txt  # or: pip install -r requirements.txt
 ```
 
 Note for Intel Macs: PyTorch stopped publishing Intel-Mac wheels after 2.2.2, so
-`requirements.txt` pins `torch==2.2.2` and `numpy<2`.
+`requirements.txt` pins `torch==2.2.2`, `numpy==1.26.4`, `transformers<5` and `pyarrow==25.0.1`.
+Install with `--only-binary :all:` so nothing is compiled from source.
+
+## Key design choices
+
+| Component | Choice | Why |
+|---|---|---|
+| PDF loading | `PyPDFLoader`, one Document per page, NFKC normalisation, skip pages < 20 chars | Page-level citations; ligatures like "ﬀ" became `[UNK]` tokens and cut similarity from 0.89 to 0.69 |
+| Chunking | `RecursiveCharacterTextSplitter`, 500 chars / 100 overlap → 931 chunks | Chosen by evaluation over 1000/200: same hit@4, better hit@1, 28% faster; no chunk exceeds the embedder's 256-token limit |
+| Embeddings | `all-MiniLM-L6-v2`, 384-dim, normalised | Small, fast on CPU, local |
+| Index | FAISS `IndexFlatIP` = exact cosine search | 0.02 ms/query at this size; approximate indexes (IVF, HNSW) only lose recall here |
+| Retrieval | top-k = 4 | Enough evidence while keeping CPU prompt-reading time low |
+| LLM | `llama3.2:3b` (Ollama), temperature 0.1, 4,096-token context | More faithful than 1b in side-by-side tests |
+| Guardrails | Strict prompt + refusal enforced in code; sources always shown | A 3B model doesn't reliably follow "say exactly this" |
+| UI | Streamlit, streaming answers, per-session private index | Users never see each other's documents |
 
 ## Run
 
@@ -106,3 +127,25 @@ top-k 4, llama3.2:3b on a laptop CPU. Details: `eval/results.md`, `docs/NUMBERS.
 
 Run it: `python -m eval.evaluate --chunk-sizes 1000 500` (≈65 min on CPU) or add
 `--retrieval-only` for retrieval metrics in ≈3 min.
+
+
+## Limitations
+
+- **Latency**: ≈ 40 s per answer on a 2-core laptop CPU (the LLM reads the prompt at ~15 tokens/s); 1–3 s on a GPU.
+- **Exact names and codes** (e.g. framework or dataset names) are often missed by semantic search alone.
+- **Tables, figures and scanned PDFs**: text extraction flattens tables; no OCR for image-only pages.
+- **Small-model faithfulness**: the 3B model occasionally answers from memory or invents details when retrieval misses.
+- **Whole-document questions** ("summarise this PDF") only see the top-4 chunks.
+- **No conversational retrieval**: follow-up questions aren't rewritten using chat history.
+- **Session-only indexes** in the app: refreshing the page clears them; Streamlit isn't built for many concurrent users.
+- **Small evaluation set** (18 questions; one question = 6.7 percentage points).
+
+## Future work
+
+1. Hybrid search: BM25 + FAISS with reciprocal rank fusion (`EnsembleRetriever`).
+2. Re-ranking: retrieve 20, keep the best 4 with `cross-encoder/ms-marco-MiniLM-L-6-v2`.
+3. Grounding check: verify every answer sentence against the retrieved context.
+4. Layout-aware parsing for tables, OCR for scanned pages, token-based chunking.
+5. Agentic RAG with LangGraph: routing, relevance grading, query rewriting, tool use.
+6. Production: authentication, persistent per-user indexes in a vector database with access control,
+   GPU serving, a larger test set with RAGAS metrics in CI.
