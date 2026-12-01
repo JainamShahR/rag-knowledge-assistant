@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1070" viewBox="0 0 1800 1070" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .file  { font-size: 13px; font-family: Menlo, monospace; fill: #64748B; }
+      .body  { font-size: 14px; fill: #334155; }
+      .tag   { font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+      .lbl   { font-size: 13px; font-weight: 600; fill: #334155; }
+      .lane  { font-size: 14px; font-weight: 800; letter-spacing: 1.5px; }
+      .ctitle{ font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .cbody { font-size: 15px; fill: #334155; }
+      .num   { font-weight: 700; fill: #0F172A; }
+      .flow  { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1070" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="62" font-size="36" font-weight="800" fill="#0F172A">RAG Knowledge Assistant: Architecture</text>
+  <text x="40" y="98" font-size="18" fill="#64748B">Chat with your own PDFs, fully offline · Python · LangChain · FAISS · Ollama · Streamlit</text>
+  <rect x="1395" y="40" width="16" height="16" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="1420" y="53" class="body">Indexing (once per Build index)</text>
+  <rect x="1395" y="66" width="16" height="16" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="1420" y="79" class="body">Query (every question)</text>
+  <rect x="1395" y="92" width="16" height="16" rx="3" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="1420" y="105" class="body">Shared by both</text>
+
+  <!-- Lanes -->
+  <rect x="300" y="150" width="1480" height="220" rx="14" fill="#EFF6FF"/>
+  <text x="320" y="179" class="lane" fill="#1D4ED8">1 · INDEXING: runs when the user clicks "Build index"</text>
+  <rect x="300" y="430" width="1480" height="220" rx="14" fill="#ECFDF5"/>
+  <text x="320" y="459" class="lane" fill="#047857">2 · QUERY: runs for every question</text>
+
+  <!-- Streamlit UI -->
+  <rect x="40" y="150" width="230" height="500" rx="14" fill="#0F172A"/>
+  <text x="155" y="188" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">Streamlit UI</text>
+  <text x="155" y="210" text-anchor="middle" class="file" fill="#94A3B8" style="fill:#94A3B8">app.py · localhost:8501</text>
+  <text x="62" y="250" font-size="12" font-weight="800" letter-spacing="1.5" fill="#93C5FD">SIDEBAR</text>
+  <text x="62" y="275" font-size="15" fill="#E2E8F0">• Upload PDFs</text>
+  <text x="62" y="299" font-size="15" fill="#E2E8F0">• Chunk size (500)</text>
+  <text x="62" y="323" font-size="15" fill="#E2E8F0">• Top-k (4)</text>
+  <text x="62" y="347" font-size="15" fill="#E2E8F0">• Model picker</text>
+  <text x="62" y="371" font-size="15" fill="#E2E8F0">• Build index button</text>
+  <text x="62" y="415" font-size="12" font-weight="800" letter-spacing="1.5" fill="#6EE7B7">CHAT</text>
+  <text x="62" y="440" font-size="15" fill="#E2E8F0">• Ask a question</text>
+  <text x="62" y="464" font-size="15" fill="#E2E8F0">• Streamed answer</text>
+  <text x="62" y="488" font-size="15" fill="#E2E8F0">• Sources + scores</text>
+  <text x="62" y="512" font-size="15" fill="#E2E8F0">• Timing line</text>
+  <rect x="58" y="548" width="194" height="80" rx="10" fill="#1E293B" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="155" y="574" text-anchor="middle" font-size="13" font-family="Menlo, monospace" fill="#C4B5FD">st.session_state</text>
+  <text x="155" y="596" text-anchor="middle" font-size="14" fill="#E2E8F0">private index</text>
+  <text x="155" y="615" text-anchor="middle" font-size="14" fill="#E2E8F0">per user session</text>
+
+  <!-- Row 1: Load -->
+  <rect x="330" y="195" width="180" height="150" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="420" y="228" text-anchor="middle" class="title">Load PDFs</text>
+  <text x="420" y="250" text-anchor="middle" class="file">src/loader.py</text>
+  <text x="420" y="280" text-anchor="middle" class="body">PyPDFLoader + NFKC</text>
+  <text x="420" y="302" text-anchor="middle" class="body">skip blank pages</text>
+  <text x="420" y="324" text-anchor="middle" class="body">keep file + page no.</text>
+
+  <!-- Row 1: Chunk -->
+  <rect x="580" y="195" width="180" height="150" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="670" y="228" text-anchor="middle" class="title">Split into chunks</text>
+  <text x="670" y="250" text-anchor="middle" class="file">src/chunker.py</text>
+  <text x="670" y="280" text-anchor="middle" class="body">Recursive splitter</text>
+  <text x="670" y="302" text-anchor="middle" class="body">500 chars · 100 overlap</text>
+  <text x="670" y="324" text-anchor="middle" class="body">174 pages → 931 chunks</text>
+
+  <!-- Shared: Embedding model (tall) -->
+  <rect x="830" y="195" width="180" height="430" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="920" y="236" text-anchor="middle" class="tag" fill="#1D4ED8">INDEXING</text>
+  <text x="920" y="258" text-anchor="middle" class="body">embed 931 chunks</text>
+  <text x="920" y="280" text-anchor="middle" class="body">(~96 s on CPU)</text>
+  <line x1="845" y1="335" x2="995" y2="335" stroke="#C4B5FD" stroke-dasharray="5 4"/>
+  <text x="920" y="378" text-anchor="middle" class="title">Embedding model</text>
+  <text x="920" y="400" text-anchor="middle" class="file">src/vectorstore.py</text>
+  <text x="920" y="430" text-anchor="middle" class="body">all-MiniLM-L6-v2</text>
+  <text x="920" y="452" text-anchor="middle" class="body">384-dim · normalized</text>
+  <text x="920" y="474" text-anchor="middle" class="body">loaded once, cached</text>
+  <line x1="845" y1="500" x2="995" y2="500" stroke="#C4B5FD" stroke-dasharray="5 4"/>
+  <text x="920" y="536" text-anchor="middle" class="tag" fill="#047857">QUERY</text>
+  <text x="920" y="558" text-anchor="middle" class="body">embed the question</text>
+  <text x="920" y="580" text-anchor="middle" class="body">(same model)</text>
+
+  <!-- Shared: FAISS (tall) -->
+  <rect x="1080" y="195" width="180" height="430" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="1170" y="236" text-anchor="middle" class="tag" fill="#1D4ED8">INDEXING</text>
+  <text x="1170" y="258" text-anchor="middle" class="body">store 931 vectors</text>
+  <text x="1170" y="280" text-anchor="middle" class="body">+ text + metadata</text>
+  <line x1="1095" y1="335" x2="1245" y2="335" stroke="#C4B5FD" stroke-dasharray="5 4"/>
+  <text x="1170" y="378" text-anchor="middle" class="title">FAISS index</text>
+  <text x="1170" y="400" text-anchor="middle" class="file">IndexFlatIP</text>
+  <text x="1170" y="430" text-anchor="middle" class="body">inner product = cosine</text>
+  <text x="1170" y="452" text-anchor="middle" class="body">exact search</text>
+  <text x="1170" y="474" text-anchor="middle" class="body">one per session</text>
+  <line x1="1095" y1="500" x2="1245" y2="500" stroke="#C4B5FD" stroke-dasharray="5 4"/>
+  <text x="1170" y="536" text-anchor="middle" class="tag" fill="#047857">QUERY</text>
+  <text x="1170" y="558" text-anchor="middle" class="body">find top-4 chunks</text>
+  <text x="1170" y="580" text-anchor="middle" class="body">in &lt; 0.1 s</text>
+
+  <!-- Row 1 note -->
+  <rect x="1330" y="195" width="430" height="150" rx="12" fill="none" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="1545" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#1D4ED8">Index lives in memory, per user</text>
+  <text x="1545" y="262" text-anchor="middle" class="body">~2 min for 174 pages on a 2-core CPU</text>
+  <text x="1545" y="286" text-anchor="middle" class="body">Uploads go to a temp file, never to data/</text>
+  <text x="1545" y="310" text-anchor="middle" class="body">User B can never search User A's PDFs</text>
+
+  <!-- Row 2: Prompt -->
+  <rect x="1330" y="475" width="180" height="150" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+  <text x="1420" y="508" text-anchor="middle" class="title">Build prompt</text>
+  <text x="1420" y="530" text-anchor="middle" class="file">src/rag.py</text>
+  <text x="1420" y="560" text-anchor="middle" class="body">answer only from context</text>
+  <text x="1420" y="582" text-anchor="middle" class="body">[file, page] labels</text>
+  <text x="1420" y="604" text-anchor="middle" class="body">~700 tokens</text>
+
+  <!-- Row 2: LLM -->
+  <rect x="1580" y="475" width="180" height="150" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="1670" y="508" text-anchor="middle" class="title">Local LLM (Ollama)</text>
+  <text x="1670" y="530" text-anchor="middle" class="file">llama3.2:3b</text>
+  <text x="1670" y="560" text-anchor="middle" class="body">temp 0.1 · ctx 4096</text>
+  <text x="1670" y="582" text-anchor="middle" class="body">streams tokens</text>
+  <text x="1670" y="604" text-anchor="middle" class="body">fixed refusal sentence</text>
+
+  <!-- Row 1 arrows -->
+  <line x1="270" y1="270" x2="328" y2="270" class="flow"/>
+  <text x="299" y="261" text-anchor="middle" class="lbl">PDFs</text>
+  <line x1="510" y1="270" x2="578" y2="270" class="flow"/>
+  <text x="544" y="261" text-anchor="middle" class="lbl">pages</text>
+  <line x1="760" y1="270" x2="828" y2="270" class="flow"/>
+  <text x="794" y="261" text-anchor="middle" class="lbl">chunks</text>
+  <line x1="1010" y1="270" x2="1078" y2="270" class="flow"/>
+  <text x="1044" y="261" text-anchor="middle" class="lbl">vectors</text>
+
+  <!-- Row 2 arrows -->
+  <line x1="270" y1="550" x2="828" y2="550" class="flow"/>
+  <text x="550" y="540" text-anchor="middle" class="lbl">question</text>
+  <line x1="1010" y1="550" x2="1078" y2="550" class="flow"/>
+  <text x="1044" y="541" text-anchor="middle" class="lbl">vector</text>
+  <line x1="1260" y1="550" x2="1328" y2="550" class="flow"/>
+  <text x="1294" y="541" text-anchor="middle" class="lbl">top-4</text>
+  <line x1="1510" y1="550" x2="1578" y2="550" class="flow"/>
+  <text x="1544" y="541" text-anchor="middle" class="lbl">prompt</text>
+
+  <!-- Return path -->
+  <path d="M1670,625 V705 H155 V652" class="flow"/>
+  <rect x="610" y="680" width="620" height="22" fill="#FFFFFF"/>
+  <text x="920" y="697" text-anchor="middle" class="lbl">streamed answer · [file, page] citations · sources · timing</text>
+
+  <!-- Bottom cards -->
+  <rect x="40" y="750" width="415" height="290" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="62" y="787" class="ctitle">Evaluation</text>
+  <text x="433" y="787" text-anchor="end" class="file">eval/evaluate.py</text>
+  <text x="62" y="822" class="cbody">18 questions (15 answerable, 3 trick)</text>
+  <text x="62" y="849" class="cbody">Retrieval hit@1: <tspan class="num">60%</tspan></text>
+  <text x="62" y="876" class="cbody">Retrieval hit@4: <tspan class="num">80%</tspan></text>
+  <text x="62" y="903" class="cbody">Correct answers: <tspan class="num">12 / 15</tspan></text>
+  <text x="62" y="930" class="cbody">Refused unanswerable: <tspan class="num">3 / 3</tspan></text>
+  <text x="62" y="957" class="cbody">False refusals: <tspan class="num">0</tspan></text>
+  <text x="62" y="984" class="cbody">Avg answer time: <tspan class="num">39.8 s</tspan> (2-core CPU)</text>
+  <text x="62" y="1011" class="cbody">Judge: LLM + manual check</text>
+
+  <rect x="475" y="750" width="415" height="290" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="497" y="787" class="ctitle">Key design choices</text>
+  <text x="497" y="822" class="cbody"><tspan class="num">500/100 chunks</tspan> beat 1000/200:</text>
+  <text x="512" y="849" class="cbody">same hit@4, 28% faster, no truncation</text>
+  <text x="512" y="876" class="cbody">(MiniLM reads max 256 tokens)</text>
+  <text x="497" y="903" class="cbody"><tspan class="num">Normalized vectors:</tspan> dot = cosine</text>
+  <text x="497" y="930" class="cbody"><tspan class="num">Flat index:</tspan> exact, 0.017 ms / search</text>
+  <text x="497" y="957" class="cbody"><tspan class="num">Temp 0.1</tspan> + one fixed refusal line</text>
+  <text x="497" y="984" class="cbody"><tspan class="num">Citations</tspan> from [file, page] labels</text>
+
+  <rect x="910" y="750" width="415" height="290" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="932" y="787" class="ctitle">Privacy &amp; runtime</text>
+  <text x="932" y="822" class="cbody">100% local: no API keys, no cloud</text>
+  <text x="932" y="849" class="cbody">Each session gets its own index</text>
+  <text x="932" y="876" class="cbody">Only the embedding model is shared</text>
+  <text x="932" y="903" class="cbody">Server bound to localhost</text>
+  <text x="932" y="930" class="cbody">Retrieval: 47 ms</text>
+  <text x="932" y="957" class="cbody">LLM reading context = the bottleneck</text>
+  <text x="932" y="984" class="cbody">(1–3 s on a GPU)</text>
+
+  <rect x="1345" y="750" width="415" height="290" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="1367" y="787" class="ctitle">Future work (driven by eval)</text>
+  <text x="1367" y="822" class="cbody"><tspan class="num">Hybrid BM25 + vectors</tspan></text>
+  <text x="1382" y="849" class="cbody">exact names were missed</text>
+  <text x="1367" y="876" class="cbody"><tspan class="num">Cross-encoder reranker</tspan></text>
+  <text x="1367" y="903" class="cbody"><tspan class="num">Grounding check</tspan> on each answer</text>
+  <text x="1367" y="930" class="cbody"><tspan class="num">LangGraph</tspan> agentic retry</text>
+  <text x="1367" y="957" class="cbody"><tspan class="num">Production:</tspan> vector DB, GPU,</text>
+  <text x="1382" y="984" class="cbody">login, eval in CI</text>
+</svg>
